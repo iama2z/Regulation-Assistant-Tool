@@ -1,0 +1,64 @@
+.scanner {
+  position: relative;
+  margin: 16px auto 0;
+  max-width: 260px;
+  padding: 8px;
+  border: 1px solid var(--border-hud);
+  border-radius: 12px;
+  background:
+    repeating-linear-gradient(0deg, rgba(110,231,183,0.05) 0 1px, transparent 1px 4px),
+    var(--bg-surface);
+  overflow: hidden;
+}
+.scanner::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; height: 24px;
+  background: linear-gradient(transparent, rgba(110,231,183,0.12), transparent);
+  animation: sweep 6s linear infinite;
+  pointer-events: none;
+}
+@keyframes sweep { from { top: -24px; } to { top: 100%; } }
+
+#body-map { display: block; width: 100%; height: auto; }
+#body-map .region {
+  fill: rgba(110,231,183,0.06);
+  stroke: var(--accent-mint);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  cursor: pointer;
+  transition: fill 0.15s;
+}
+#body-map .region:hover { fill: rgba(110,231,183,0.2); }
+#body-map .region[aria-pressed="true"] {
+  fill: rgba(251,191,36,0.28);
+  stroke: var(--accent-amber);
+}
+#body-map .region:focus-visible { outline: none; stroke: #fff; stroke-width: 2.5; }
+#body-map .hit { fill: transparent; stroke: none; }
+
+.result {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--border-hud);
+  border-left: 3px solid var(--accent-amber);
+  border-radius: 12px;
+  background: var(--bg-surface);
+}
+.result .tag {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-mint);
+  margin: 0 0 4px;
+}
+.result .emotions { margin: 0 0 16px; color: var(--text-muted); }
+.result h2 { font-size: 20px; margin: 0 0 4px; color: var(--accent-amber); }
+.result p { margin: 0 0 12px; }
+.result .go { margin-bottom: 16px; width: fit-content; }
+.result .alts { margin: 0; padding: 12px 0 0; border-top: 1px dashed var(--border-hud); list-style: none; font-size: 14px; color: var(--text-muted); }
+.result .alts li { padding: 4px 0; }
+.result .alts a { color: var(--accent-mint); }
+
+.tool-primary { border-color: var(--accent-mint); color: var(--accent-mint); font-family: ui-monospace, SFMono-Regular, monospace; }
