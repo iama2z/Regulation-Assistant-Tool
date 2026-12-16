@@ -23,9 +23,7 @@
   min-height: 280px;
   margin: 16px auto 0;
   overflow: visible;
-  animation: float 5s ease-in-out infinite;
 }
-@keyframes float { 50% { transform: translateY(-4px); } }
 
 .figure .region {
   fill: rgba(110, 231, 183, 0.07);
