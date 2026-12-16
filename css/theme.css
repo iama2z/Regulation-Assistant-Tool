@@ -1,0 +1,28 @@
+:root {
+  --bg-main: #121619;
+  --bg-surface: #1B2226;
+  --border-hud: rgba(110, 231, 183, 0.18);
+  --accent-mint: #6EE7B7;
+  --accent-amber: #FBBF24;
+  --accent-crisis: #E07A5F;
+  --text-primary: #E2E8F0;
+  --text-muted: #94A3B8;
+  --footer-height: 56px;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+  padding-bottom: calc(var(--footer-height) + 16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
