@@ -1,28 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+
 :root {
-  --bg-main: #121619;
-  --bg-surface: #1B2226;
-  --border-hud: rgba(110, 231, 183, 0.18);
-  --accent-mint: #6EE7B7;
-  --accent-amber: #FBBF24;
-  --accent-crisis: #E07A5F;
-  --text-primary: #E2E8F0;
-  --text-muted: #94A3B8;
+  --bg-canvas: #F7F6F2;
+  --bg-surface: #EFECE6;
+  --text-primary: #161615;
+  --text-muted: rgba(22, 22, 21, 0.62);
+  --accent: #D94E28;
+  --on-accent: #F7F6F2;
+  --border-hairline: rgba(22, 22, 21, 0.12);
+  --backdrop: rgba(247, 246, 242, 0.8);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-display: 'Instrument Serif', 'Fraunces', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --footer-height: 56px;
+
+  /* legacy aliases */
+  --bg-main: var(--bg-canvas);
+  --border-hud: var(--border-hairline);
+  --accent-mint: var(--accent);
+  --accent-amber: var(--accent);
+  --accent-crisis: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-canvas: #111110;
+    --bg-surface: #1A1A18;
+    --text-primary: #F2F0EA;
+    --text-muted: rgba(242, 240, 234, 0.62);
+    --on-accent: #111110;
+    --border-hairline: rgba(242, 240, 234, 0.14);
+    --backdrop: rgba(17, 17, 16, 0.8);
+  }
 }
 
 body {
-  background-color: var(--bg-main);
+  background-color: var(--bg-canvas);
   color: var(--text-primary);
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.55;
   margin: 0;
   padding-bottom: calc(var(--footer-height) + 16px);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.03em;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
   }
 }
