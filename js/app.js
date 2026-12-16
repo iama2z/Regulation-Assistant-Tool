@@ -73,7 +73,7 @@ function energyColor(emotion) {
 function legend() {
   const box = el('div', { class: 'legend', 'aria-hidden': 'true' });
   const labels = el('div', { class: 'legend-labels' });
-  labels.append(el('span', {}, 'Lower energy'), el('span', {}, 'Higher energy'));
+  labels.append(el('span', {}, 'Higher energy'), el('span', {}, 'Lower energy'));
   box.append(el('div', { class: 'legend-bar' }), labels);
   return box;
 }
@@ -81,8 +81,8 @@ function legend() {
 function showEmotions(dialog, region) {
   dialog.replaceChildren(...head(dialog, region, 'What does it feel like?'));
   const chips = el('div', { class: 'chips' });
-  // Low energy first; "Not sure" (no energy) always last. Sort is stable so authored order holds within a level.
-  const ordered = [...region.emotions].sort((a, b) => (a.energy || 99) - (b.energy || 99));
+  // Most intense first; "Not sure" (no energy) always last. Sort is stable so authored order holds within a level.
+  const ordered = [...region.emotions].sort((a, b) => (b.energy || -1) - (a.energy || -1));
   for (const emotion of ordered) {
     const chip = el('button', { type: 'button', class: 'chip' }, emotion.name);
     const color = energyColor(emotion);
