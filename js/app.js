@@ -1,7 +1,7 @@
 import { vibrate } from './utils/haptics.js';
-import { initBodyMap } from './mood.js';
+import { initBodyMap } from './body.js';
 
-const ROUTES = ['home', 'sound', 'pmr', 'mood', 'dump'];
+const ROUTES = ['home', 'sound', 'pmr', 'dump'];
 
 function route() {
   const name = location.hash.slice(1);
