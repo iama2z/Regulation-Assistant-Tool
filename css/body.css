@@ -45,7 +45,7 @@
 .figure .deco .dot { fill: var(--text-primary); stroke: none; }
 .figure .floor ellipse { fill: none; stroke: var(--text-primary); stroke-opacity: 0.15; stroke-width: 1; }
 
-dialog.quest { padding: 24px; max-width: 420px; }
+dialog.quest { padding: 20px 20px calc(24px + env(safe-area-inset-bottom)); max-width: 420px; }
 .quest-head { display: flex; align-items: center; gap: 12px; }
 .tag {
   margin: 0;
@@ -73,27 +73,13 @@ dialog.quest { padding: 24px; max-width: 420px; }
 .xp-fill { display: block; height: 100%; background: var(--accent); transition: width 350ms var(--ease-out-expo); }
 
 .prompt { font-family: var(--font-display); font-size: 30px; line-height: 1.15; letter-spacing: -0.03em; margin: 24px 0; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip, .alt {
-  min-height: 48px;
-  background: transparent;
-  color: var(--text-primary);
-  border: 1px solid var(--border-hairline);
-  border-radius: 0;
-  font: inherit;
-  cursor: pointer;
-  transition: background-color 250ms var(--ease-out-expo), border-color 250ms var(--ease-out-expo),
-    color 250ms var(--ease-out-expo), transform 250ms var(--ease-out-expo);
-}
-.chip { padding: 0 20px; }
-.chip:hover { background: var(--bg-canvas); border-color: var(--accent); }
-.chip:active, .alt:active { transform: scale(0.98); }
+.chip:active, .opt:active { transform: scale(0.98); }
 .chip { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
-.chip, .alt, .tag { animation: rise 350ms var(--ease-out-expo) both; }
-.chips > :nth-child(2), .alts > :nth-child(2) { animation-delay: 40ms; }
-.chips > :nth-child(3), .alts > :nth-child(3) { animation-delay: 80ms; }
-.chips > :nth-child(4), .alts > :nth-child(4) { animation-delay: 120ms; }
-.chips > :nth-child(n+5), .alts > :nth-child(n+5) { animation-delay: 160ms; }
+.chip, .opt, .tag { animation: rise 350ms var(--ease-out-expo) both; }
+.chips > :nth-child(2), .opts > :nth-child(2) { animation-delay: 40ms; }
+.chips > :nth-child(3), .opts > :nth-child(3) { animation-delay: 80ms; }
+.chips > :nth-child(4), .opts > :nth-child(4) { animation-delay: 120ms; }
+.chips > :nth-child(n+5), .opts > :nth-child(n+5) { animation-delay: 160ms; }
 
 .card {
   position: relative;
@@ -122,10 +108,6 @@ dialog.quest > .pill { width: 100%; }
 
 .hint { margin: 24px 0 0; font-size: 13px; color: var(--text-muted); text-align: center; }
 .alts-label { margin: 24px 0 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
-.alts { display: flex; flex-wrap: wrap; gap: 8px; }
-.alt { padding: 0 16px; color: var(--text-muted); font-size: 14px; }
-.alt:hover { color: var(--text-primary); border-color: var(--accent); }
-
 .top { gap: 8px; }
 a.adult-link { display: inline-flex; align-items: center; }
 
@@ -153,8 +135,8 @@ a.adult-link { display: inline-flex; align-items: center; }
 .lib-selects label { display: flex; flex-direction: column; gap: 4px; }
 .lib-selects select { background: var(--bg-canvas); text-transform: none; letter-spacing: 0; font-size: 15px; font-family: var(--font-body); color: var(--text-primary); }
 .lib-toggles { display: flex; flex-wrap: wrap; gap: 8px; }
-.lib-toggle { padding: 0 14px; min-height: 40px; font-size: 14px; }
-.lib-toggle[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.lib-toggle.lib-toggle { padding: 0 14px; min-height: 40px; font-size: 14px; }
+.lib-toggle[aria-pressed="true"], .lib-toggle[aria-pressed="true"]:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .lib-count { margin: 20px 0 8px; }
 
 .lib-list { list-style: none; margin: 0; padding: 0; }
@@ -183,3 +165,48 @@ a.adult-link { display: inline-flex; align-items: center; }
 .tag-row .tag { margin-right: 4px; animation: none; }
 .badge { padding: 2px 8px; border: 1px solid var(--border-hairline); font-size: 13px; }
 dialog.quest .more { display: block; margin-top: 16px; }
+
+dialog.quest { overflow-y: auto; overscroll-behavior: contain; }
+@media (max-width: 640px) {
+  dialog.quest { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; }
+  .prompt { font-size: 28px; margin: 16px 0; }
+}
+
+/* Two columns on phones so long names fit; text colour set explicitly so it follows light/dark mode. */
+.chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.chip {
+  display: flex; align-items: center; gap: 8px;
+  min-height: 52px; padding: 8px 12px;
+  font: 500 15px/1.2 var(--font-body); text-align: left;
+  color: var(--text-primary);
+  border: 1.5px solid var(--e, var(--border-hairline)); border-radius: 12px;
+  background: color-mix(in srgb, var(--e, var(--bg-surface)) 22%, var(--bg-canvas));
+  cursor: pointer;
+}
+.chip:hover { background: color-mix(in srgb, var(--e, var(--bg-surface)) 38%, var(--bg-canvas)); }
+.chip::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--e); }
+.chip:not([style])::before { display: none; }
+
+.legend { margin-top: 16px; font-size: 12px; color: var(--text-muted); }
+.legend-bar { height: 6px; margin-bottom: 4px; border-radius: 3px; background: linear-gradient(90deg, #B91C1C, #EF4444, #FCA5A5, #FB923C, #FACC15); }
+.legend-labels { display: flex; justify-content: space-between; }
+
+.prompt.dotted::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 50%; background: var(--e); }
+
+.mode { font-size: 13px; color: var(--text-muted); }
+.opts { display: flex; flex-direction: column; margin-top: 4px; }
+.opt {
+  min-height: 48px;
+  padding: 4px 12px;
+  text-align: left;
+  line-height: 1.2;
+  background: none;
+  border: 0;
+  border-left: 3px solid transparent;
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+.opt:hover { color: var(--accent-mint); }
+.opt[aria-current] { border-left-color: var(--accent-amber); color: var(--accent-amber); }
+.hint.left { text-align: left; margin-top: 8px; }
