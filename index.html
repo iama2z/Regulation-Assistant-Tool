@@ -7,12 +7,13 @@
   <title>Calm HUD</title>
   <!-- Bump ?v= on every asset change so browsers never pair this page with stale cached files. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="css/theme.css?v=10">
-  <link rel="stylesheet" href="css/layout.css?v=10">
-  <link rel="stylesheet" href="css/body.css?v=10">
+  <link rel="stylesheet" href="css/theme.css?v=13">
+  <link rel="stylesheet" href="css/layout.css?v=13">
+  <link rel="stylesheet" href="css/body.css?v=13">
 </head>
 <body>
   <header class="top">
+    <a href="#library" class="adult-link">Strategies</a>
     <button type="button" id="helper-open" class="adult-link">Trusted adult? Tap here</button>
   </header>
 
@@ -37,6 +38,26 @@
         <path d="M93 61 L107 61"/>
       </g>
     </svg>
+    </section>
+
+    <section id="view-library" class="view library" hidden aria-labelledby="library-title">
+      <h1 id="library-title">Strategies</h1>
+      <p class="muted">100 things to try. Filter by what you have, where you are and how you feel.</p>
+      <div class="lib-filters">
+        <input type="search" id="lib-search" class="lib-search" placeholder="Search" aria-label="Search strategies">
+        <div class="lib-selects">
+          <label>Feeling
+            <select id="lib-feel"><option value="">Any feeling</option></select>
+          </label>
+          <label>Body
+            <select id="lib-body"><option value="">Anywhere</option></select>
+          </label>
+        </div>
+        <div id="lib-toggles" class="lib-toggles" role="group" aria-label="Only show strategies that are"></div>
+      </div>
+      <p id="lib-count" class="lib-count" aria-live="polite"></p>
+      <ul id="lib-list" class="lib-list"></ul>
+      <a class="pill back" href="#home">Back</a>
     </section>
 
     <section id="view-sound" class="view" hidden aria-labelledby="sound-title">
@@ -78,6 +99,7 @@
     <a href="sms:988">Text 988</a>
   </footer>
 
-  <script src="js/app.js?v=10" defer></script>
+  <script src="js/strategies.js?v=13" defer></script>
+  <script src="js/app.js?v=13" defer></script>
 </body>
 </html>
