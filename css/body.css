@@ -20,12 +20,12 @@
 .home { text-align: center; }
 .home h1 { font-size: 44px; margin-top: 8px; }
 
+.stage { position: relative; width: min(100%, 300px); margin: 24px auto 0; }
 .figure {
   display: block;
-  width: min(100%, 300px);
-  max-height: calc(100vh - 260px);
+  width: 100%;
+  max-height: calc(100vh - 285px);
   min-height: 280px;
-  margin: 24px auto 0;
   overflow: visible;
 }
 
@@ -44,6 +44,45 @@
 .figure .deco { pointer-events: none; fill: none; stroke: var(--text-primary); stroke-opacity: 0.55; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
 .figure .deco .dot { fill: var(--text-primary); stroke: none; }
 .figure .floor ellipse { fill: none; stroke: var(--text-primary); stroke-opacity: 0.15; stroke-width: 1; }
+
+/* Body-scan hint. Once on load a beam sweeps head to toe, each region lights as it passes and the figure shuts its eyes. */
+.figure { --scan-lead: 0.4s; --scan-time: 4.2s; }
+.figure .scan { pointer-events: none; }
+.figure .scan-trail { fill: url(#scan-trail); }
+.figure .scan-beam { fill: url(#scan-beam); }
+.figure .scan :is(.scan-trail, .scan-beam) { opacity: 0; }
+#scan-trail stop { stop-color: var(--accent); stop-opacity: 0; }
+#scan-trail stop:last-child { stop-opacity: 0.4; }
+#scan-beam stop { stop-color: var(--accent); stop-opacity: 0; }
+#scan-beam stop:nth-child(2) { stop-opacity: 1; }
+.figure.scanning .scan :is(.scan-trail, .scan-beam) { animation: scan-sweep var(--scan-time) linear var(--scan-lead) both; }
+/* --at is how far down the sweep a region starts, from 0 (top) to 1 (feet). */
+.figure.scanning .region { animation: region-glow 1.6s ease-out calc(var(--scan-lead) + var(--scan-time) * var(--at, 0)) backwards; }
+.figure .region[data-id="head"] { --at: 0.02; }
+.figure .region[data-id="throat"] { --at: 0.22; }
+.figure .region[data-id="chest"] { --at: 0.27; }
+.figure .region[data-id="arms"] { --at: 0.3; }
+.figure .region[data-id="stomach"] { --at: 0.46; }
+.figure .region[data-id="legs"] { --at: 0.61; }
+.figure.scanning .deco .dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eyes-rest calc(var(--scan-lead) + var(--scan-time) - 0.1s) ease-in-out 0.1s both;
+}
+@keyframes scan-sweep {
+  0% { transform: translateY(0); opacity: 0; }
+  6%, 94% { opacity: 1; }
+  100% { transform: translateY(352px); opacity: 0; }
+}
+@keyframes region-glow {
+  from { fill: var(--accent); fill-opacity: 0; }
+  12% { fill: var(--accent); fill-opacity: 0.22; stroke: var(--accent); stroke-opacity: 1; }
+  to { fill: var(--accent); fill-opacity: 0; }
+}
+@keyframes eyes-rest {
+  0%, 100% { transform: none; }
+  10%, 88% { transform: scaleY(0.12); }
+}
 
 dialog.quest { padding: 20px 20px calc(24px + env(safe-area-inset-bottom)); max-width: 420px; }
 .quest-head { display: flex; align-items: center; gap: 12px; }
@@ -69,6 +108,7 @@ dialog.quest { padding: 20px 20px calc(24px + env(safe-area-inset-bottom)); max-
 .close:hover { color: var(--text-primary); }
 .close:active { transform: scale(0.98); }
 .xp { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.xp-meta { display: flex; flex-direction: column; gap: 4px; }
 .xp-track { display: block; width: 56px; height: 2px; background: var(--border-hairline); overflow: hidden; }
 .xp-fill { display: block; height: 100%; background: var(--accent); transition: width 350ms var(--ease-out-expo); }
 
