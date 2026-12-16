@@ -10,21 +10,15 @@
   <link rel="stylesheet" href="css/body.css">
 </head>
 <body>
-  <header class="hud-header">
-    <span class="hud-label">CALM HUD</span>
-    <button type="button" id="helper-open" class="pill">Helper</button>
+  <header class="top">
+    <button type="button" id="helper-open" class="adult-link">Trusted adult? Tap here</button>
   </header>
 
   <main id="main">
-    <section id="view-home" class="view" aria-labelledby="home-title">
-      <h1 id="home-title">You're here. That's enough.</h1>
-      <p class="muted">Pick one thing to try. Skip anything.</p>
-      <nav class="tool-list" aria-label="Tools">
-        <a class="tool tool-primary" href="#mood">Where do you feel it?</a>
-        <a class="tool" href="#sound">Sound</a>
-        <a class="tool" href="#pmr">Squeeze &amp; release</a>
-        <a class="tool" href="#dump">Thought dump</a>
-      </nav>
+    <section id="view-home" class="view home" aria-labelledby="home-title">
+      <h1 id="home-title">Where do you feel the emotion?</h1>
+      <p class="muted">Tap the spot on the body.</p>
+      <svg id="body-map" class="figure" viewBox="0 0 200 372" role="group" aria-label="Body map"></svg>
     </section>
 
     <section id="view-sound" class="view" hidden aria-labelledby="sound-title">
@@ -39,16 +33,6 @@
       <a class="pill back" href="#home">Back</a>
     </section>
 
-    <section id="view-mood" class="view" hidden aria-labelledby="mood-title">
-      <h1 id="mood-title">Where do you feel it?</h1>
-      <p class="muted">Tap the spot that feels loudest.</p>
-      <div class="scanner">
-        <svg id="body-map" viewBox="0 0 200 360" role="group" aria-label="Body map"></svg>
-      </div>
-      <div id="mood-result" class="result" aria-live="polite" hidden></div>
-      <a class="pill back" href="#home">Back</a>
-    </section>
-
     <section id="view-dump" class="view" hidden aria-labelledby="dump-title">
       <h1 id="dump-title">Thought dump</h1>
       <p class="muted">Coming soon.</p>
@@ -57,6 +41,8 @@
   </main>
 
   <aside id="drawer" class="drawer" aria-live="polite" aria-label="Status"></aside>
+
+  <dialog id="region-dialog" class="quest" aria-labelledby="quest-title"></dialog>
 
   <dialog id="helper-dialog">
     <h2>Helping someone?</h2>
