@@ -183,6 +183,9 @@ function showQuest(dialog, region, emotion, technique, tried) {
     list,
     el('p', { class: 'hint left' }, "Bigger is the best fit. Smaller ones work when you can't move around or make noise."),
   );
+  const feelKey = FEEL_KEYS[emotion.name];
+  const more = el('a', { class: 'link more', href: `#library?feel=${feelKey || ''}&body=${region.id}` }, 'More ideas in the strategy library');
+  dialog.append(more);
   const back = el('button', { type: 'button', class: 'link' }, 'Pick a different feeling');
   back.addEventListener('click', () => showEmotions(dialog, region));
   dialog.append(back);
@@ -246,14 +249,126 @@ function initBodyMap() {
 }
 
 
-const ROUTES = ['home', 'sound', 'pmr', 'dump'];
+// Body-map feeling names mapped to strategy library feeling keys (see js/strategies.js).
+const FEEL_KEYS = {
+  'Overwhelmed': 'overwhelmed', 'Worried': 'worried', 'Racing thoughts': 'racing', 'Foggy': 'ungrounded',
+  'Not sure': 'unsure', 'Anxious': 'anxious', 'Sad': 'sad', 'Words stuck': 'unsure',
+  'Panicked': 'panicked', 'Afraid': 'panicked', 'Heartbroken': 'sad', 'Nervous': 'anxious',
+  'Dread': 'worried', 'Guilty': 'guilty', 'Angry': 'angry', 'Frustrated': 'frustrated',
+  'Restless': 'restless', 'Jittery': 'restless', 'Want to run': 'panicked', 'Ungrounded': 'ungrounded',
+  'Lonely': 'lonely', 'Ashamed': 'selfworth', 'Sick with worry': 'worried',
+  'Terrified': 'panicked', 'Annoyed': 'frustrated', 'Rage': 'angry',
+};
+
+// Quick toggles in the library. All active toggles must match.
+const LIB_TOGGLES = [
+  { id: 'solo', label: 'Alone', test: (s) => s.needs.includes('solo') },
+  { id: 'discreet', label: 'No one will notice', test: (s) => s.needs.includes('discreet') },
+  { id: 'noprops', label: 'No supplies', test: (s) => s.props.every((p) => p.includes('(optional)')) },
+  { id: 'still', label: 'Sitting still', test: (s) => !s.needs.includes('move') },
+  { id: 'move', label: 'Movement', test: (s) => s.needs.includes('move') },
+  { id: 'now', label: 'In the moment', test: (s) => s.needs.includes('now') },
+  { id: 'quick', label: 'Under 2 min', test: (s) => s.needs.includes('quick') },
+  { id: 'others', label: 'With others', test: (s) => s.needs.includes('others') },
+];
+
+function initLibrary() {
+  const lib = window.STRATEGY_LIBRARY;
+  const list = document.getElementById('lib-list');
+  if (!lib || !list) return null;
+  const search = document.getElementById('lib-search');
+  const feel = document.getElementById('lib-feel');
+  const body = document.getElementById('lib-body');
+  const toggles = document.getElementById('lib-toggles');
+  const count = document.getElementById('lib-count');
+  const active = new Set();
+
+  for (const [key, label] of Object.entries(lib.FEELS)) feel.append(el('option', { value: key }, label));
+  for (const [key, label] of Object.entries(lib.BODY)) body.append(el('option', { value: key }, label));
+  for (const t of LIB_TOGGLES) {
+    const b = el('button', { type: 'button', class: 'chip lib-toggle', 'aria-pressed': 'false' }, t.label);
+    b.addEventListener('click', () => {
+      const on = !active.has(t.id);
+      if (on) active.add(t.id);
+      else active.delete(t.id);
+      b.setAttribute('aria-pressed', String(on));
+      vibrate(10);
+      render();
+    });
+    toggles.append(b);
+  }
+
+  function card(s) {
+    const details = el('details', { class: 'strategy' });
+    const summary = el('summary');
+    summary.append(
+      el('span', { class: 'num' }, String(s.n).padStart(2, '0')),
+      el('span', { class: 'name' }, s.name),
+      el('span', { class: 'meta' }, [...s.needs.map((k) => lib.NEEDS[k]), ...(s.props.length ? [`Uses: ${s.props.join(', ')}`] : [])].join(' · ')),
+    );
+    const steps = el('ol', { class: 'steps' });
+    for (const step of s.steps) steps.append(el('li', {}, step));
+    const tagRow = (label, keys, names) => {
+      const row = el('div', { class: 'tag-row' });
+      row.append(el('span', { class: 'tag' }, label));
+      for (const k of keys) row.append(el('span', { class: 'badge' }, names[k] || k));
+      return row;
+    };
+    details.append(
+      summary,
+      el('p', { class: 'goal' }, s.goal),
+      steps,
+      el('p', { class: 'needs' }, s.props.length ? `You'll need: ${s.props.join(', ')}` : 'Nothing needed.'),
+      tagRow('Helps with', s.feels, lib.FEELS),
+      tagRow('Body', s.body, lib.BODY),
+      el('p', { class: 'category' }, s.category),
+    );
+    const li = el('li');
+    li.append(details);
+    return li;
+  }
+
+  function render() {
+    const q = search.value.trim().toLowerCase();
+    const tests = LIB_TOGGLES.filter((t) => active.has(t.id));
+    const shown = lib.STRATEGIES.filter((s) =>
+      (!feel.value || s.feels.includes(feel.value))
+      && (!body.value || s.body.includes(body.value))
+      && tests.every((t) => t.test(s))
+      && (!q || `${s.name} ${s.goal} ${s.steps.join(' ')} ${s.props.join(' ')}`.toLowerCase().includes(q)));
+    list.replaceChildren(...shown.map(card));
+    count.textContent = shown.length
+      ? `${shown.length} of ${lib.STRATEGIES.length} strategies`
+      : 'Nothing matches. Try turning off a filter.';
+  }
+
+  search.addEventListener('input', render);
+  feel.addEventListener('change', render);
+  body.addEventListener('change', render);
+
+  // Apply filters passed in the URL, e.g. #library?feel=angry&body=arms.
+  return function apply(params) {
+    if (params.has('feel') || params.has('body')) {
+      search.value = '';
+      active.clear();
+      for (const b of toggles.children) b.setAttribute('aria-pressed', 'false');
+    }
+    if (params.has('feel')) feel.value = lib.FEELS[params.get('feel')] ? params.get('feel') : '';
+    if (params.has('body')) body.value = lib.BODY[params.get('body')] ? params.get('body') : '';
+    render();
+  };
+}
+
+const ROUTES = ['home', 'library', 'sound', 'pmr', 'dump'];
+let applyLibrary = null;
 
 function route() {
-  const name = location.hash.slice(1);
+  const [name, query = ''] = location.hash.slice(1).split('?');
   const active = ROUTES.includes(name) ? name : 'home';
   for (const id of ROUTES) {
     document.getElementById(`view-${id}`).hidden = id !== active;
   }
+  if (active === 'library' && applyLibrary) applyLibrary(new URLSearchParams(query));
 }
 
 const dialog = document.getElementById('helper-dialog');
@@ -263,6 +378,8 @@ document.getElementById('helper-open').addEventListener('click', () => {
 });
 document.getElementById('helper-close').addEventListener('click', () => dialog.close());
 
+for (const [id, region] of Object.entries(REGIONS)) region.id = id;
+applyLibrary = initLibrary();
 window.addEventListener('hashchange', route);
 route();
 initBodyMap();
