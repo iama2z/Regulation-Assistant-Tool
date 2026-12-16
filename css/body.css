@@ -40,7 +40,6 @@
 .figure .region:focus-visible { outline: none; stroke: #fff; stroke-width: 3; }
 .figure .deco { pointer-events: none; fill: none; stroke: var(--accent-mint); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .figure .deco .dot { fill: var(--accent-mint); stroke: none; }
-.figure .deco .screen { fill: var(--accent-amber); stroke: none; opacity: 0.8; }
 
 dialog.quest {
   padding: 16px;
