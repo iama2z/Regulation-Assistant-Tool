@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121619">
+  <title>Calm HUD</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+  <header class="hud-header">
+    <span class="hud-label">CALM HUD</span>
+    <button type="button" id="helper-open" class="pill">Helper</button>
+  </header>
+
+  <main id="main">
+    <section id="view-home" class="view" aria-labelledby="home-title">
+      <h1 id="home-title">You're here. That's enough.</h1>
+      <p class="muted">Pick one thing to try. Skip anything.</p>
+      <nav class="tool-list" aria-label="Tools">
+        <a class="tool" href="#sound">Sound</a>
+        <a class="tool" href="#pmr">Squeeze &amp; release</a>
+        <a class="tool" href="#mood">How I feel</a>
+        <a class="tool" href="#dump">Thought dump</a>
+      </nav>
+    </section>
+
+    <section id="view-sound" class="view" hidden aria-labelledby="sound-title">
+      <h1 id="sound-title">Sound</h1>
+      <p class="muted">Coming soon.</p>
+      <a class="pill back" href="#home">Back</a>
+    </section>
+
+    <section id="view-pmr" class="view" hidden aria-labelledby="pmr-title">
+      <h1 id="pmr-title">Squeeze &amp; release</h1>
+      <p class="muted">Coming soon.</p>
+      <a class="pill back" href="#home">Back</a>
+    </section>
+
+    <section id="view-mood" class="view" hidden aria-labelledby="mood-title">
+      <h1 id="mood-title">How I feel</h1>
+      <p class="muted">Coming soon.</p>
+      <a class="pill back" href="#home">Back</a>
+    </section>
+
+    <section id="view-dump" class="view" hidden aria-labelledby="dump-title">
+      <h1 id="dump-title">Thought dump</h1>
+      <p class="muted">Coming soon.</p>
+      <a class="pill back" href="#home">Back</a>
+    </section>
+  </main>
+
+  <aside id="drawer" class="drawer" aria-live="polite" aria-label="Status"></aside>
+
+  <dialog id="helper-dialog">
+    <h2>Helping someone?</h2>
+    <ul>
+      <li>Stay close and keep your voice low.</li>
+      <li>Offer a tool. Don't ask questions.</li>
+      <li>Let them take their time.</li>
+    </ul>
+    <button type="button" id="helper-close" class="pill">Close</button>
+  </dialog>
+
+  <footer class="crisis-footer">
+    <span>Need a person?</span>
+    <a href="tel:988">Call 988</a>
+    <a href="sms:988">Text 988</a>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
