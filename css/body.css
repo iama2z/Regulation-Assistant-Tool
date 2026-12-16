@@ -103,7 +103,6 @@ dialog.quest {
   font-weight: 700;
 }
 .pill.primary { background: var(--accent-mint); color: #121619; border-color: var(--accent-mint); font-weight: 600; }
-.alts { margin: 16px 0 0; font-size: 13px; color: var(--text-muted); }
 .link {
   min-height: 48px;
   padding: 0;
@@ -117,3 +116,22 @@ dialog.quest {
 @keyframes pop { from { transform: scale(0.6); opacity: 0; } }
 dialog.quest .pill { margin-top: 8px; }
 .figure .floor ellipse { fill: none; stroke: var(--accent-mint); stroke-opacity: 0.25; stroke-width: 1; }
+
+.chip { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+.hint { margin: 16px 0 0; font-size: 13px; color: var(--text-muted); text-align: center; }
+.alts-label { margin: 16px 0 4px; font-size: 13px; color: var(--text-muted); }
+.alts { display: flex; flex-wrap: wrap; gap: 8px; }
+.alt {
+  min-height: 48px;
+  padding: 0 14px;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-hud);
+  border-radius: 24px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.alt:hover { color: var(--text-primary); border-color: var(--accent-mint); }
+.card.about { margin-bottom: 8px; border-color: var(--accent-mint); background: rgba(110, 231, 183, 0.05); }
+dialog.quest > .pill { width: 100%; }
