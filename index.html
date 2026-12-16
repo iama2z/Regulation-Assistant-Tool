@@ -7,6 +7,7 @@
   <title>Calm HUD</title>
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/body.css">
 </head>
 <body>
   <header class="hud-header">
@@ -19,9 +20,9 @@
       <h1 id="home-title">You're here. That's enough.</h1>
       <p class="muted">Pick one thing to try. Skip anything.</p>
       <nav class="tool-list" aria-label="Tools">
+        <a class="tool tool-primary" href="#mood">Where do you feel it?</a>
         <a class="tool" href="#sound">Sound</a>
         <a class="tool" href="#pmr">Squeeze &amp; release</a>
-        <a class="tool" href="#mood">How I feel</a>
         <a class="tool" href="#dump">Thought dump</a>
       </nav>
     </section>
@@ -39,8 +40,12 @@
     </section>
 
     <section id="view-mood" class="view" hidden aria-labelledby="mood-title">
-      <h1 id="mood-title">How I feel</h1>
-      <p class="muted">Coming soon.</p>
+      <h1 id="mood-title">Where do you feel it?</h1>
+      <p class="muted">Tap the spot that feels loudest.</p>
+      <div class="scanner">
+        <svg id="body-map" viewBox="0 0 200 360" role="group" aria-label="Body map"></svg>
+      </div>
+      <div id="mood-result" class="result" aria-live="polite" hidden></div>
       <a class="pill back" href="#home">Back</a>
     </section>
 

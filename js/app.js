@@ -1,4 +1,5 @@
 import { vibrate } from './utils/haptics.js';
+import { initBodyMap } from './mood.js';
 
 const ROUTES = ['home', 'sound', 'pmr', 'mood', 'dump'];
 
@@ -19,3 +20,4 @@ document.getElementById('helper-close').addEventListener('click', () => dialog.c
 
 window.addEventListener('hashchange', route);
 route();
+initBodyMap();
