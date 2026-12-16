@@ -1,7 +1,6 @@
 import { REGIONS } from './data/regions.js';
 import { vibrate } from './utils/haptics.js';
 
-const NS = 'http://www.w3.org/2000/svg';
 const XP_PER_QUEST = 10;
 const XP_PER_LEVEL = 30;
 const XP_KEY = 'calm.xp';
@@ -110,31 +109,6 @@ export function initBodyMap() {
   const svg = document.getElementById('body-map');
   const dialog = document.getElementById('region-dialog');
   if (!svg || !dialog) return;
-
-  // Decorative details: face, hair tuft and wrist device. Not tappable.
-  svg.insertAdjacentHTML(
-    'beforeend',
-    `<g class="deco" aria-hidden="true">
-      <path d="M92 14 Q100 2 112 12 Q104 12 100 20Z"/>
-      <circle class="dot" cx="88" cy="46" r="3"/><circle class="dot" cx="112" cy="46" r="3"/>
-      <path d="M92 60 Q100 64 108 60"/>
-      <rect x="30" y="178" width="30" height="20" rx="4" transform="rotate(8 45 188)"/>
-      <rect class="screen" x="34" y="182" width="14" height="10" rx="2" transform="rotate(8 45 188)"/>
-    </g>`,
-  );
-
-  for (const [id, region] of Object.entries(REGIONS)) {
-    const g = document.createElementNS(NS, 'g');
-    g.innerHTML = region.shape;
-    g.setAttribute('class', 'region');
-    g.setAttribute('role', 'button');
-    g.setAttribute('tabindex', '0');
-    g.setAttribute('aria-label', region.label);
-    g.dataset.id = id;
-    svg.append(g);
-  }
-  // Keep decorations above the regions.
-  svg.append(svg.querySelector('.deco'));
 
   let active = null;
   function open(g) {

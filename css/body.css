@@ -119,3 +119,4 @@ dialog.quest {
 .cheer { font-size: 32px; font-weight: 700; color: var(--accent-amber); text-align: center; margin: 24px 0; animation: pop 0.4s ease-out; }
 @keyframes pop { from { transform: scale(0.6); opacity: 0; } }
 dialog.quest .pill { margin-top: 8px; }
+.figure .floor ellipse { fill: none; stroke: var(--accent-mint); stroke-opacity: 0.25; stroke-width: 1; }

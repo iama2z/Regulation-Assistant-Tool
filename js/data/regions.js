@@ -20,7 +20,6 @@ const NOT_SURE = { name: 'Not sure', technique: T.exhale, alts: [T.five.name, T.
 export const REGIONS = {
   head: {
     label: 'Head',
-    shape: '<circle cx="100" cy="46" r="34"/>',
     emotions: [
       { name: 'Overwhelmed', technique: T.dump, alts: [T.five.name, T.cold.name] },
       { name: 'Worried', technique: T.five, alts: [T.dump.name, T.exhale.name] },
@@ -31,7 +30,6 @@ export const REGIONS = {
   },
   throat: {
     label: 'Throat',
-    shape: '<rect x="86" y="82" width="28" height="22" rx="7"/>',
     emotions: [
       { name: 'Anxious', technique: T.exhale, alts: [T.hum.name, T.cold.name] },
       { name: 'Sad', technique: T.hum, alts: [T.heart.name, T.sound.name] },
@@ -41,7 +39,6 @@ export const REGIONS = {
   },
   chest: {
     label: 'Chest',
-    shape: '<path d="M72 108 Q100 100 128 108 L124 162 L76 162Z"/>',
     emotions: [
       { name: 'Panicked', technique: T.exhale, alts: [T.cold.name, T.ground.name] },
       { name: 'Afraid', technique: T.heart, alts: [T.five.name, T.sound.name] },
@@ -51,7 +48,6 @@ export const REGIONS = {
   },
   stomach: {
     label: 'Stomach',
-    shape: '<path d="M76 166 L124 166 L121 216 L79 216Z"/>',
     emotions: [
       { name: 'Nervous', technique: T.belly, alts: [T.exhale.name, T.cold.name] },
       { name: 'Dread', technique: T.ground, alts: [T.belly.name, T.five.name] },
@@ -61,7 +57,6 @@ export const REGIONS = {
   },
   arms: {
     label: 'Arms & hands',
-    shape: '<path d="M66 110 Q52 112 49 128 L38 196 Q35 216 47 222 Q60 226 62 208 L73 142Z M134 110 Q148 112 151 128 L162 196 Q165 216 153 222 Q140 226 138 208 L127 142Z"/>',
     emotions: [
       { name: 'Angry', technique: T.squeeze, alts: [T.wall.name, T.cold.name] },
       { name: 'Frustrated', technique: T.wall, alts: [T.squeeze.name, T.exhale.name] },
@@ -71,7 +66,6 @@ export const REGIONS = {
   },
   legs: {
     label: 'Legs & feet',
-    shape: '<path d="M80 220 L99 220 L97 300 L96 344 L68 352 L70 336 L80 300Z M120 220 L101 220 L103 300 L104 344 L132 352 L130 336 L120 300Z"/>',
     emotions: [
       { name: 'Jittery', technique: T.ground, alts: [T.squeeze.name, T.walk.name] },
       { name: 'Want to run', technique: T.walk, alts: [T.ground.name, T.wall.name] },
